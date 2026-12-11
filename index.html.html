@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Bunutan — Monito-Monita 2026</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (Zero External Dependencies)
+       ========================================================================== */
+    :root {
+      --bg-dark: #071912;
+      --bg-mid: #0d2b1f;
+      --card-red: #991b1b;
+      --card-red-hover: #b91c1c;
+      --card-emerald: #065f46;
+      --card-emerald-hover: #047857;
+      --card-done: #1e293b;
+      --gold: #fbbf24;
+      --gold-light: #fde68a;
+      --gold-dark: #d97706;
+      --cream: #fffbeb;
+      --text-muted: #a7f3d0;
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #13422f 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ==========================================================================
+       2. PURE CSS FESTIVE SNOWFALL LAYER
+       ========================================================================== */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.65);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-24px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      90% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(105vh) translateX(25px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       3. MAIN LAYOUT & HEADER
+       ========================================================================== */
+    .app-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .header {
+      text-align: center;
+      background: rgba(10, 34, 24, 0.82);
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(8px);
+      margin-bottom: 22px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 0.98rem;
+      color: #d1fae5;
+      max-width: 560px;
+      margin: 0 auto 16px;
+      line-height: 1.45;
+    }
+
+    /* Control Bar inside Header */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .progress-pill {
+      background: rgba(6, 78, 59, 0.9);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-music {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-music:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-music.is-on {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-share {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #1c1917;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.45);
+    }
+
+    .btn-share:hover {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    }
+
+    .link-status-box {
+      margin-top: 14px;
+      background: rgba(5, 22, 15, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #a7f3d0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .link-status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--gold-light);
+      flex-wrap: wrap;
+    }
+
+    .link-hash-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #fef3c7;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+      user-select: all;
+    }
+
+    /* ==========================================================================
+       4. 16-NAME PARTICIPANT CARD GRID
+       ========================================================================== */
+    .grid-section {
+      flex: 1;
+    }
+
+    .name-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .name-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 11px;
+      }
+    }
+
+    .name-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 116px;
+      user-select: none;
+    }
+
+    .name-card.theme-red {
+      background: linear-gradient(145deg, #b91c1c, #7f1d1d);
+    }
+
+    .name-card.theme-green {
+      background: linear-gradient(145deg, #047857, #064e3b);
+    }
+
+    .name-card:not(.is-drawn):hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 26px rgba(251, 191, 36, 0.25);
+    }
+
+    .name-card:not(.is-drawn):active {
+      transform: scale(0.97);
+    }
+
+    .name-card .card-icon {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .name-card .card-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .name-card .card-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--gold-light);
+    }
+
+    /* Drawn / Locked Card State */
+    .name-card.is-drawn {
+      background: linear-gradient(145deg, #1f2937, #111827);
+      border-color: rgba(148, 163, 184, 0.25);
+      opacity: 0.58;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .name-card.is-drawn .card-name {
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .name-card.is-drawn .card-status {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    /* ==========================================================================
+       5. COMPLETE CELEBRATION BANNER
+       ========================================================================== */
+    .complete-banner {
+      display: none;
+      margin-top: 22px;
+      background: linear-gradient(135deg, rgba(6, 95, 70, 0.95), rgba(153, 27, 27, 0.92));
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .complete-banner.visible {
+      display: block;
+      animation: popIn 0.35s ease;
+    }
+
+    .complete-banner h2 {
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .complete-banner p {
+      color: #fef3c7;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       6. FOOTER & 2-STEP RESET
+       ========================================================================== */
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(251, 191, 36, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .btn-reset {
+      background: rgba(153, 27, 27, 0.35);
+      color: #fca5a5;
+      border: 1.5px solid rgba(248, 113, 113, 0.45);
+      font-size: 0.88rem;
+      padding: 10px 18px;
+    }
+
+    .btn-reset:hover {
+      background: rgba(185, 28, 28, 0.55);
+      color: #fff;
+    }
+
+    .btn-reset.confirm-state {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.65);
+    }
+
+    .copyright {
+      font-size: 0.88rem;
+      color: #a7f3d0;
+      opacity: 0.88;
+      letter-spacing: 0.02em;
+    }
+
+    /* ==========================================================================
+       7. 2-STEP REVEAL MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 12, 8, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #0f3626 0%, #092017 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      animation: popIn 0.25s ease;
+    }
+
+    .modal-emoji {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.98rem;
+      color: #d1fae5;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .recipient-box {
+      background: radial-gradient(circle at center, #991b1b 0%, #6b1111 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 22px 16px;
+      margin: 16px 0 22px;
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(251, 191, 36, 0.25);
+    }
+
+    .recipient-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .recipient-name {
+      font-size: clamp(1.75rem, 6vw, 2.3rem);
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-cancel {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .btn-cancel:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-confirm-reveal {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      flex: 1.4;
+      min-width: 180px;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-confirm-reveal:hover {
+      background: linear-gradient(135deg, #34d399, #059669);
+    }
+
+    .btn-done-hide {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #1c1917;
+      width: 100%;
+      font-size: 1.05rem;
+      padding: 13px 20px;
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+    }
+
+    /* ==========================================================================
+       8. TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #064e3b;
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      pointer-events: none;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Snowfall Container -->
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <!-- Main App Shell -->
+  <div class="app-wrapper">
+    <header class="header">
+      <div class="header-badge">🎄 Family Monito-Monita 2026</div>
+      <h1>Christmas Bunutan</h1>
+      <p>Tap your own name below to secretly draw your exchange gift partner. Once drawn, your name locks so nobody gets picked twice!</p>
+
+      <div class="controls-bar">
+        <div class="progress-pill" id="progressPill">
+          🎁 <span id="progressText">0 of 16 Drawn</span>
+        </div>
+
+        <button type="button" class="btn btn-music" id="musicToggleBtn" aria-pressed="false">
+          🎵 Music: OFF
+        </button>
+
+        <button type="button" class="btn btn-share" id="shareLinkBtn">
+          🔗 Copy Updated Link
+        </button>
+      </div>
+
+      <div class="link-status-box" id="linkStatusBox">
+        <div class="link-status-header">
+          <span>🌐 GitHub Pages Shareable Link State</span>
+          <span id="linkSyncBadge">● Hash Synced</span>
+        </div>
+        <div class="link-hash-preview" id="linkHashPreview">#bunutan=...</div>
+      </div>
+    </header>
+
+    <main class="grid-section">
+      <div class="name-grid" id="nameGrid" role="list"></div>
+
+      <div class="complete-banner" id="completeBanner">
+        <h2>🎉 All 16 Names Have Been Drawn! 🎉</h2>
+        <p>Everyone has their secret Christmas exchange gift partner. Merry Christmas!</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <button type="button" class="btn btn-reset" id="resetBtn">
+        🔄 Reset Bunutan
+      </button>
+      <div class="copyright">© 2026 Made by Johann Dominique</div>
+    </footer>
+  </div>
+
+  <!-- 2-Step Secret Reveal Modal -->
+  <div class="modal-backdrop" id="revealModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <!-- Step 1: Identity Confirmation -->
+      <div id="modalStepConfirm">
+        <span class="modal-emoji">🎅</span>
+        <h2 class="modal-title" id="modalTitle">Are you <span id="confirmDrawerName"></span>?</h2>
+        <p class="modal-subtitle">
+          Make sure nobody else is peeking at your screen! Once you reveal your partner, your name will be marked as <strong>Drawn</strong>.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" id="cancelModalBtn">Cancel</button>
+          <button type="button" class="btn btn-confirm-reveal" id="confirmRevealBtn">
+            ✨ Yes, Reveal My Partner
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Secret Partner Reveal -->
+      <div id="modalStepResult" style="display: none;">
+        <span class="modal-emoji">🎁</span>
+        <h2 class="modal-title">Secret Partner Unlocked!</h2>
+        <p class="modal-subtitle">
+          Hi <strong id="resultDrawerName"></strong>, keep this a secret!
+        </p>
+        <div class="recipient-box">
+          <div class="recipient-label">You are giving a gift to:</div>
+          <div class="recipient-name" id="resultRecipientName"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-done-hide" id="doneHideBtn">
+            🔒 Done &amp; Hide
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. PARTICIPANT LIST (Exact 16 Names)
+         ======================================================================== */
+      const PARTICIPANTS = [
+        "Mama Alicia",
+        "Jonjie",
+        "Zjong",
+        "Raiza",
+        "Momo",
+        "Tita Monique",
+        "Tita Nicole",
+        "Tita Bon",
+        "Tito John",
+        "Liam",
+        "Louise (Sophie)",
+        "Keane",
+        "Ash",
+        "Arkin",
+        "Ish",
+        "Ate Ton"
+      ];
+
+      const STORAGE_KEY = "christmas_bunutan_2026_state_v1";
+      const HASH_PARAM_PREFIX = "bunutan=";
+
+      /* ========================================================================
+         2. STATE MANAGEMENT (Derangement + Drawn Bitmask)
+         ======================================================================== */
+      let state = {
+        // permutation[i] = recipient index for PARTICIPANTS[i]
+        permutation: [],
+        // drawn[i] = true if PARTICIPANTS[i] has already drawn
+        drawn: new Array(PARTICIPANTS.length).fill(false)
+      };
+
+      let activeDrawerIndex = null;
+      let resetConfirmTimer = null;
+      let isResetArmed = false;
+
+      /**
+       * Sattolo's Algorithm: Generates a guaranteed single-cycle derangement
+       * where permutation[i] !== i for every participant, and every person
+       * receives exactly one gift and gives exactly one gift.
+       */
+      function generateDerangement(count) {
+        const arr = Array.from({ length: count }, (_, idx) => idx);
+        for (let i = count - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * i); // 0 <= j < i guarantees no fixed points
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      /**
+       * Validates that a permutation array is a valid derangement of length 16.
+       */
+      function isValidDerangement(perm) {
+        if (!Array.isArray(perm) || perm.length !== PARTICIPANTS.length) return false;
+        const seen = new Set();
+        for (let i = 0; i < perm.length; i++) {
+          const val = perm[i];
+          if (typeof val !== "number" || val < 0 || val >= PARTICIPANTS.length) return false;
+          if (val === i) return false; // Nobody draws themselves
+          if (seen.has(val)) return false; // No duplicates
+          seen.add(val);
+        }
+        return seen.size === PARTICIPANTS.length;
+      }
+
+      /**
+       * Encodes the current state into a compact URL-safe string:
+       * Format: #bunutan=<hex-encoded-permutation>-<16-char-binary-drawn-mask>
+       */
+      function encodeStateToHash(currentState) {
+        const permHex = currentState.permutation
+          .map((n) => n.toString(16))
+          .join("");
+        const drawnMask = currentState.drawn
+          .map((flag) => (flag ? "1" : "0"))
+          .join("");
+        return `#${HASH_PARAM_PREFIX}${permHex}-${drawnMask}`;
+      }
+
+      /**
+       * Decodes state from the URL hash if valid. Returns null if absent/invalid.
+       */
+      function decodeStateFromHash(hashString) {
+        try {
+          if (!hashString || !hashString.includes(HASH_PARAM_PREFIX)) return null;
+          const match = hashString.match(/bunutan=([0-9a-f]{16})-([01]{16})/i);
+          if (!match) return null;
+
+          const permHex = match[1];
+          const drawnMask = match[2];
+
+          const permutation = permHex.split("").map((ch) => parseInt(ch, 16));
+          if (!isValidDerangement(permutation)) return null;
+
+          const drawn = drawnMask.split("").map((ch) => ch === "1");
+          return { permutation, drawn };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /**
+       * Updates the visual shareable URL & hash indicator in the header.
+       */
+      function updateLinkStatusIndicator(justSyncedLabel) {
+        const previewEl = document.getElementById("linkHashPreview");
+        const badgeEl = document.getElementById("linkSyncBadge");
+        const currentHash = encodeStateToHash(state);
+        const drawnCount = state.drawn.filter(Boolean).length;
+
+        if (previewEl) {
+          previewEl.textContent = `${window.location.origin}${window.location.pathname}${currentHash}`;
+        }
+        if (badgeEl) {
+          badgeEl.textContent = justSyncedLabel || `● ${drawnCount}/${PARTICIPANTS.length} Locked in URL`;
+        }
+      }
+
+      /**
+       * Saves state to localStorage and updates window.location.hash immediately.
+       */
+      function persistState(syncMessage) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota/private mode errors; URL hash still preserves state
+        }
+        const newHash = encodeStateToHash(state);
+        if (window.location.hash !== newHash) {
+          window.location.hash = newHash;
+        }
+        updateLinkStatusIndicator(syncMessage);
+      }
+
+      /**
+       * Initializes state on startup:
+       * Priority 1: URL hash (#bunutan=...) so shared GitHub Pages links always
+       *             enforce already-drawn names as unavailable.
+       * Priority 2: localStorage backup on the same device.
+       * Priority 3: Brand new derangement.
+       */
+      function loadInitialState() {
+        const fromHash = decodeStateFromHash(window.location.hash);
+        if (fromHash) {
+          state = fromHash;
+          persistState("● Loaded from Shared Link");
+          return;
+        }
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (
+              parsed &&
+              isValidDerangement(parsed.permutation) &&
+              Array.isArray(parsed.drawn) &&
+              parsed.drawn.length === PARTICIPANTS.length
+            ) {
+              state = {
+                permutation: parsed.permutation,
+                drawn: parsed.drawn.map(Boolean)
+              };
+              persistState("● Restored & Synced to Hash");
+              return;
+            }
+          }
+        } catch (e) {
+          // Fallback to fresh state
+        }
+
+        state = {
+          permutation: generateDerangement(PARTICIPANTS.length),
+          drawn: new Array(PARTICIPANTS.length).fill(false)
+        };
+        persistState("● Fresh Draw Ready");
+      }
+
+      /**
+       * Decodes state from the URL hash if valid. Returns null if absent/invalid.
+       */
+      function decodeStateFromHash(hashString) {
+        try {
+          if (!hashString || !hashString.includes("state=")) return null;
+          const match = hashString.match(/state=([0-9a-f]{16})-([01]{16})/i);
+          if (!match) return null;
+
+          const permHex = match[1];
+          const drawnMask = match[2];
+
+          const permutation = permHex.split("").map((ch) => parseInt(ch, 16));
+          if (!isValidDerangement(permutation)) return null;
+
+          const drawn = drawnMask.split("").map((ch) => ch === "1");
+          return { permutation, drawn };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /**
+       * Saves state to localStorage and updates window.location.hash seamlessly.
+       */
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota/private mode errors; URL hash still preserves state
+        }
+        const newHash = encodeStateToHash(state);
+        if (window.location.hash !== newHash) {
+          try {
+            history.replaceState(null, "", newHash);
+          } catch (e) {
+            window.location.hash = newHash;
+          }
+        }
+      }
+
+      /**
+       * Initializes state on startup:
+       * Priority 1: URL hash (#state=...) so shared links always reflect latest drawn locks.
+       * Priority 2: localStorage backup on the same device.
+       * Priority 3: Brand new derangement.
+       */
+      function loadInitialState() {
+        const fromHash = decodeStateFromHash(window.location.hash);
+        if (fromHash) {
+          state = fromHash;
+          persistState();
+          return;
+        }
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (
+              parsed &&
+              isValidDerangement(parsed.permutation) &&
+              Array.isArray(parsed.drawn) &&
+              parsed.drawn.length === PARTICIPANTS.length
+            ) {
+              state = {
+                permutation: parsed.permutation,
+                drawn: parsed.drawn.map(Boolean)
+              };
+              persistState();
+              return;
+            }
+          }
+        } catch (e) {
+          // Fallback to fresh state
+        }
+
+        state = {
+          permutation: generateDerangement(PARTICIPANTS.length),
+          drawn: new Array(PARTICIPANTS.length).fill(false)
+        };
+        persistState();
+      }
+
+      /* ========================================================================
+         3. WEB AUDIO API CHRISTMAS MUSIC BOX & CHIMES (Zero External Audio)
+         ======================================================================== */
+      let audioCtx = null;
+      let isMusicPlaying = false;
+      let musicTimerId = null;
+      let noteStep = 0;
+
+      // Frequencies in Hz
+      const N = {
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+        A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25,
+        F5: 698.46, G5: 783.99, REST: 0
+      };
+
+      // Festive medley: "We Wish You a Merry Christmas" + "Jingle Bells"
+      const MELODY = [
+        // We Wish You a Merry Christmas
+        [N.D4, 1], [N.G4, 1], [N.G4, 0.5], [N.A4, 0.5], [N.G4, 0.5], [N.F4, 0.5],
+        [N.E4, 1], [N.E4, 1], [N.E4, 1],
+        [N.A4, 1], [N.A4, 0.5], [N.B4, 0.5], [N.A4, 0.5], [N.G4, 0.5],
+        [N.F4, 1], [N.D4, 1], [N.D4, 1],
+        [N.B4, 1], [N.B4, 0.5], [N.C5, 0.5], [N.B4, 0.5], [N.A4, 0.5],
+        [N.G4, 1], [N.E4, 1], [N.D4, 0.5], [N.D4, 0.5],
+        [N.E4, 1], [N.A4, 1], [N.F4, 1], [N.G4, 2], [N.REST, 1],
+
+        // Jingle Bells Chorus
+        [N.E4, 1], [N.E4, 1], [N.E4, 2],
+        [N.E4, 1], [N.E4, 1], [N.E4, 2],
+        [N.E4, 1], [N.G4, 1], [N.C4, 1.5], [N.D4, 0.5], [N.E4, 3], [N.REST, 1],
+        [N.F4, 1], [N.F4, 1], [N.F4, 1.5], [N.F4, 0.5],
+        [N.F4, 1], [N.E4, 1], [N.E4, 1], [N.E4, 0.5], [N.E4, 0.5],
+        [N.E4, 1], [N.D4, 1], [N.D4, 1], [N.E4, 1], [N.D4, 2], [N.G4, 2], [N.REST, 1]
+      ];
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      }
+
+      function playMusicBoxNote(freq, durationSec) {
+        if (!audioCtx || freq <= 0) return;
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const overtoneGain = audioCtx.createGain();
+        overtoneGain.gain.setValueAtTime(0.03, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 1.35);
+
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + durationSec * 1.4);
+        overtone.stop(now + durationSec * 1.4);
+      }
+
+      function scheduleNextMusicNote() {
+        if (!isMusicPlaying) return;
+        const [freq, beats] = MELODY[noteStep % MELODY.length];
+        const beatMs = 340;
+        const durationMs = beats * beatMs;
+
+        playMusicBoxNote(freq, durationMs / 1000);
+        noteStep++;
+        musicTimerId = window.setTimeout(scheduleNextMusicNote, durationMs);
+      }
+
+      function toggleMusic() {
+        const btn = document.getElementById("musicToggleBtn");
+        if (!isMusicPlaying) {
+          ensureAudioContext();
+          isMusicPlaying = true;
+          btn.textContent = "🎶 Music: ON";
+          btn.classList.add("is-on");
+          btn.setAttribute("aria-pressed", "true");
+          scheduleNextMusicNote();
+        } else {
+          isMusicPlaying = false;
+          if (musicTimerId) {
+            clearTimeout(musicTimerId);
+            musicTimerId = null;
+          }
+          btn.textContent = "🎵 Music: OFF";
+          btn.classList.remove("is-on");
+          btn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      /**
+       * Plays a celebratory 4-note festive chime when a secret partner is revealed.
+       */
+      function playRevealChime() {
+        ensureAudioContext();
+        if (!audioCtx) return;
+        const notes = [N.C5, N.E5, N.G5, 1046.5];
+        notes.forEach((freq, idx) => {
+          window.setTimeout(() => {
+            playMusicBoxNote(freq, 0.45);
+          }, idx * 110);
+        });
+      }
+
+      /* ========================================================================
+         4. UI RENDERING & INTERACTIONS
+         ======================================================================== */
+      const nameGridEl = document.getElementById("nameGrid");
+      const progressTextEl = document.getElementById("progressText");
+      const completeBannerEl = document.getElementById("completeBanner");
+      const revealModalEl = document.getElementById("revealModal");
+      const modalStepConfirmEl = document.getElementById("modalStepConfirm");
+      const modalStepResultEl = document.getElementById("modalStepResult");
+      const confirmDrawerNameEl = document.getElementById("confirmDrawerName");
+      const resultDrawerNameEl = document.getElementById("resultDrawerName");
+      const resultRecipientNameEl = document.getElementById("resultRecipientName");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 3200);
+      }
+
+      /**
+       * Renders all 16 participant cards and updates the drawn progress counter.
+       */
+      function renderGrid() {
+        nameGridEl.innerHTML = "";
+        let drawnCount = 0;
+
+        PARTICIPANTS.forEach((personName, index) => {
+          const isDrawn = Boolean(state.drawn[index]);
+          if (isDrawn) drawnCount++;
+
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `name-card ${index % 2 === 0 ? "theme-red" : "theme-green"}${isDrawn ? " is-drawn" : ""}`;
+          card.disabled = isDrawn;
+          card.setAttribute(
+            "aria-label",
+            isDrawn ? `${personName} — Already Drawn` : `Draw secret gift partner for ${personName}`
+          );
+
+          const iconSpan = document.createElement("span");
+          iconSpan.className = "card-icon";
+          iconSpan.textContent = isDrawn ? "✅" : index % 2 === 0 ? "🎁" : "🎄";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "card-name";
+          nameSpan.textContent = personName;
+
+          const statusSpan = document.createElement("span");
+          statusSpan.className = "card-status";
+          statusSpan.textContent = isDrawn ? "Drawn ✓" : "Tap to Draw";
+
+          card.appendChild(iconSpan);
+          card.appendChild(nameSpan);
+          card.appendChild(statusSpan);
+
+          if (!isDrawn) {
+            card.addEventListener("click", () => openConfirmModal(index));
+          }
+
+          nameGridEl.appendChild(card);
+        });
+
+        progressTextEl.textContent = `${drawnCount} of ${PARTICIPANTS.length} Drawn`;
+
+        if (drawnCount === PARTICIPANTS.length) {
+          completeBannerEl.classList.add("visible");
+        } else {
+          completeBannerEl.classList.remove("visible");
+        }
+      }
+
+      /**
+       * Step 1: Opens the identity confirmation dialog ("Are you [Name]?").
+       */
+      function openConfirmModal(index) {
+        if (state.drawn[index]) {
+          showToast(`${PARTICIPANTS[index]} has already drawn!`);
+          return;
+        }
+        activeDrawerIndex = index;
+        confirmDrawerNameEl.textContent = PARTICIPANTS[index];
+        modalStepConfirmEl.style.display = "block";
+        modalStepResultEl.style.display = "none";
+        revealModalEl.classList.add("open");
+      }
+
+      /**
+       * Step 2: Reveals the secret partner, marks the drawer as drawn, and persists state.
+       */
+      function handleRevealPartner() {
+        if (activeDrawerIndex === null) return;
+        const drawerIdx = activeDrawerIndex;
+        const recipientIdx = state.permutation[drawerIdx];
+
+        // Lock this participant immediately so it cannot be drawn twice
+        state.drawn[drawerIdx] = true;
+        persistState(`● ${PARTICIPANTS[drawerIdx]} Locked in Hash`);
+        renderGrid();
+
+        resultDrawerNameEl.textContent = PARTICIPANTS[drawerIdx];
+        resultRecipientNameEl.textContent = PARTICIPANTS[recipientIdx];
+
+        modalStepConfirmEl.style.display = "none";
+        modalStepResultEl.style.display = "block";
+
+        playRevealChime();
+      }
+
+      /**
+       * Closes the modal and hides the secret recipient name.
+       */
+      function closeModal() {
+        persistState();
+        revealModalEl.classList.remove("open");
+        activeDrawerIndex = null;
+      }
+
+      /**
+       * Copies or shares the updated URL containing the current derangement and drawn locks.
+       */
+      function handleShareLink() {
+        persistState("● Updated Link Ready to Share");
+        const shareUrl = `${window.location.origin}${window.location.pathname}${encodeStateToHash(state)}`;
+
+        // Try native mobile share sheet first if supported, else copy to clipboard
+        if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+          navigator
+            .share({
+              title: "Christmas Bunutan 2026",
+              text: "Tap your name to draw your secret exchange gift partner!",
+              url: shareUrl
+            })
+            .catch(() => {
+              copyTextFallback(shareUrl);
+            });
+        } else {
+          copyTextFallback(shareUrl);
+        }
+      }
+
+      function copyTextFallback(text) {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, tempInput.value.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+
+        if (copied) {
+          showToast("✅ Updated link copied! Send it to the next person.");
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast("✅ Updated link copied! Send it to the next person."))
+            .catch(() => showToast("🔗 Copy the URL from your browser address bar to share."));
+        } else {
+          showToast("🔗 Copy the URL from your browser address bar to share.");
+        }
+      }
+
+      /**
+       * Safe 2-step reset button handler.
+       */
+      function handleResetClick() {
+        const resetBtn = document.getElementById("resetBtn");
+
+        if (!isResetArmed) {
+          isResetArmed = true;
+          resetBtn.textContent = "⚠️ Click Again to Confirm Reset";
+          resetBtn.classList.add("confirm-state");
+
+          if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = window.setTimeout(() => {
+            isResetArmed = false;
+            resetBtn.textContent = "🔄 Reset Bunutan";
+            resetBtn.classList.remove("confirm-state");
+          }, 4000);
+          return;
+        }
+
+        // Confirmed second click: reset state
+        if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+        isResetArmed = false;
+        resetBtn.textContent = "🔄 Reset Bunutan";
+        resetBtn.classList.remove("confirm-state");
+
+        state = {
+          permutation: generateDerangement(PARTICIPANTS.length),
+          drawn: new Array(PARTICIPANTS.length).fill(false)
+        };
+        persistState("● Reset & New Hash Generated");
+        renderGrid();
+        showToast("🎄 New Bunutan started! All 16 names are ready.");
+      }
+
+      /**
+       * Creates lightweight pure-CSS snowflakes for festive atmosphere.
+       */
+      function initSnowfall() {
+        const container = document.getElementById("snowContainer");
+        const flakes = ["❄", "❅", "❆", "•"];
+        const count = 24;
+
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement("span");
+          span.className = "snowflake";
+          span.textContent = flakes[i % flakes.length];
+          span.style.left = `${Math.random() * 100}%`;
+          span.style.fontSize = `${10 + Math.random() * 14}px`;
+          span.style.animationDuration = `${7 + Math.random() * 10}s`;
+          span.style.animationDelay = `${-Math.random() * 12}s`;
+          container.appendChild(span);
+        }
+      }
+
+      /* ========================================================================
+         5. EVENT LISTENERS & BOOTSTRAP
+         ======================================================================== */
+      document.getElementById("musicToggleBtn").addEventListener("click", toggleMusic);
+      document.getElementById("shareLinkBtn").addEventListener("click", handleShareLink);
+      document.getElementById("resetBtn").addEventListener("click", handleResetClick);
+      document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+      document.getElementById("confirmRevealBtn").addEventListener("click", handleRevealPartner);
+      document.getElementById("doneHideBtn").addEventListener("click", closeModal);
+
+      // Allow clicking outside the modal card only during Step 1 (confirmation)
+      revealModalEl.addEventListener("click", (event) => {
+        if (event.target === revealModalEl && modalStepConfirmEl.style.display !== "none") {
+          closeModal();
+        }
+      });
+
+      // Sync if the URL hash is changed externally
+      window.addEventListener("hashchange", () => {
+        const updated = decodeStateFromHash(window.location.hash);
+        if (updated) {
+          state = updated;
+          renderGrid();
+        }
+      });
+
+      // Start Application
+      initSnowfall();
+      loadInitialState();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
